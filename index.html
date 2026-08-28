@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Feed Gabriel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <section id="screen-title" class="screen">
+        <p class="kicker">A very important diner</p>
+        <h1>Feed Gabriel</h1>
+        <div class="title-portrait">
+          <img id="title-face" src="Images/gabriel-idle.jpg" alt="Gabriel" />
+        </div>
+        <p class="tagline">Junk food makes him rejoice.<br />Vegetables make him cry.</p>
+        <p class="how">Drag falling food into his mouth.</p>
+        <p class="best-line">Best score: <span id="title-best">0</span></p>
+        <button id="btn-play" class="btn-primary" type="button">Feed him</button>
+      </section>
+
+      <section id="screen-play" class="screen hidden">
+        <header class="hud">
+          <div class="hud-block">
+            <span class="hud-label">Score</span>
+            <span id="hud-score">0</span>
+          </div>
+          <div class="hud-block hud-combo hidden" id="hud-combo-wrap">
+            <span class="hud-label">Combo</span>
+            <span id="hud-combo">x1</span>
+          </div>
+          <div class="hud-block hud-timer">
+            <span class="hud-label">Time</span>
+            <span id="hud-time">0:45</span>
+          </div>
+          <button id="btn-mute" class="btn-mute" type="button" aria-label="Mute sounds">🔊</button>
+        </header>
+
+        <div id="stage">
+          <div class="wall"></div>
+          <div class="menu-board" aria-hidden="true">
+            <span>TODAY</span>
+            <span>BURGERS</span>
+            <span>NO SALAD</span>
+          </div>
+          <div class="gabriel-wrap" id="gabriel-wrap">
+            <img id="gabriel" src="Images/gabriel-idle.jpg" alt="Gabriel waiting to be fed" />
+            <div id="mouth-zone"></div>
+          </div>
+          <div class="counter">
+            <div class="counter-edge"></div>
+            <div class="plate"></div>
+          </div>
+          <div id="foods"></div>
+          <div id="fx"></div>
+        </div>
+
+        <p class="hint" id="play-hint">Grab food · mouth opens · drop it in</p>
+      </section>
+
+      <section id="screen-results" class="screen hidden">
+        <p class="kicker">Time's up</p>
+        <h2>Gabriel has spoken</h2>
+        <img id="results-face" src="Images/gabriel-joy.jpg" alt="Gabriel's final mood" />
+        <p class="final-score" id="final-score">0</p>
+        <p class="best-line" id="results-best">Best: 0</p>
+        <p class="tally" id="results-tally">Junk 0 · Healthy 0</p>
+        <p class="roast" id="results-roast"></p>
+        <button id="btn-again" class="btn-primary" type="button">Feed him again</button>
+      </section>
+    </div>
+    <script src="js/game.js"></script>
+  </body>
+</html>
