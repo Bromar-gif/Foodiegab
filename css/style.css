@@ -296,10 +296,10 @@ h2 {
 .gabriel-wrap {
   position: absolute;
   left: 50%;
-  bottom: 78px;
-  width: min(340px, 86%);
+  bottom: -2%;
+  width: min(430px, 108%);
   transform: translateX(-50%);
-  animation: bob 2.4s ease-in-out infinite;
+  animation: bob 2.6s ease-in-out infinite;
   z-index: 2;
   pointer-events: none;
 }
@@ -312,18 +312,39 @@ h2 {
   animation: sob 0.5s ease;
 }
 
+.gabriel-wrap.puff {
+  animation: puff 0.42s ease;
+}
 
+.gabriel-wrap.deflate {
+  animation: deflate 0.42s ease;
+}
+
+.gabriel-body {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 12px 10px rgba(42, 20, 12, 0.28));
+}
+
+.gabriel-head {
+  position: absolute;
+  left: 50%;
+  top: 2.6%;
+  width: 38%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+}
 
 #gabriel {
   width: 100%;
-  aspect-ratio: 1;
+  height: 100%;
   display: block;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 16%;
-  border: 6px solid var(--ink);
+  border: 4px solid #e8c4a0;
   background: #cfcfcf;
-  box-shadow: 0 10px 0 rgba(42, 20, 12, 0.18);
+  box-shadow: 0 4px 0 rgba(42, 20, 12, 0.18);
 }
 
 #mouth-zone {
@@ -341,33 +362,21 @@ h2 {
   outline: 2px dashed var(--ketchup);
 }
 
-.counter {
+#stage.debug .gabriel-head {
+  outline: 2px solid #1fa971;
+}
+
+.floor {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 92px;
+  height: 11%;
   background:
-    linear-gradient(#c56a32, var(--wood) 18%, var(--wood-dark));
-  border-top: 6px solid var(--ink);
-  z-index: 3;
+    linear-gradient(#c56a32, var(--wood) 30%, var(--wood-dark));
+  border-top: 5px solid var(--ink);
+  z-index: 1;
   pointer-events: none;
-}
-
-.counter-edge {
-  height: 14px;
-  background: #e8a05a;
-  border-bottom: 3px solid var(--ink);
-}
-
-.plate {
-  width: 54%;
-  height: 18px;
-  margin: 18px auto 0;
-  background: #f7f1e4;
-  border: 3px solid var(--ink);
-  border-radius: 50%;
-  box-shadow: inset 0 6px 0 rgba(42, 20, 12, 0.08);
 }
 
 #foods,
@@ -495,6 +504,30 @@ h2 {
   }
 }
 
+@keyframes puff {
+  0% {
+    transform: translateX(-50%) scale(1);
+  }
+  45% {
+    transform: translateX(-50%) scale(1.08, 0.94);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes deflate {
+  0% {
+    transform: translateX(-50%) scale(1);
+  }
+  45% {
+    transform: translateX(-50%) scale(0.9, 1.08);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
 @keyframes float-up {
   from {
     transform: translate(-50%, 0);
@@ -534,8 +567,8 @@ h2 {
 
 @media (max-height: 700px) {
   .gabriel-wrap {
-    width: min(270px, 78%);
-    bottom: 70px;
+    width: min(340px, 100%);
+    bottom: -4%;
   }
 
   .title-portrait,

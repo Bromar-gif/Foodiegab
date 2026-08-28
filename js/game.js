@@ -25,6 +25,16 @@
     cry: "Images/gabriel-cry.jpg",
   };
 
+  const BODIES = [
+    { max: 24, src: "Images/body/scrawny.png", label: "rake" },
+    { max: 54, src: "Images/body/average.png", label: "regular" },
+    { max: 79, src: "Images/body/chubby.png", label: "padded" },
+    { max: 100, src: "Images/body/stuffed.png", label: "unit" },
+  ];
+  const WEIGHT_START = 50;
+  const JUNK_WEIGHT = 8;
+  const VEG_WEIGHT = -12;
+
   const el = {
     title: document.getElementById("screen-title"),
     play: document.getElementById("screen-play"),
@@ -37,6 +47,7 @@
     fx: document.getElementById("fx"),
     gabriel: document.getElementById("gabriel"),
     gabrielWrap: document.getElementById("gabriel-wrap"),
+    body: document.getElementById("gabriel-body"),
     mouth: document.getElementById("mouth-zone"),
     score: document.getElementById("hud-score"),
     combo: document.getElementById("hud-combo"),
@@ -72,6 +83,7 @@
   let audioCtx = null;
   let nextId = 1;
   let pointer = { x: 0, y: 0 };
+  let weight = WEIGHT_START;
 
   function foodSize() {
     return window.innerWidth <= 380 ? FOOD_SIZE_MOBILE : FOOD_SIZE_DESKTOP;
@@ -90,6 +102,7 @@
     const jobs = [
       ...FOODS.map((food) => loadImage(food.src)),
       ...Object.values(FACES).map((src) => loadImage(src)),
+      ...BODIES.map((body) => loadImage(body.src)),
     ];
     await Promise.all(jobs);
   }
@@ -107,6 +120,24 @@
     el.play.classList.toggle("hidden", name !== "play");
     el.results.classList.toggle("hidden", name !== "results");
     mode = name;
+  }
+
+  function bodyStage(value) {
+    return BODIES.findIndex((body, i) => value <= body.max || i === BODIES.length - 1);
+  }
+
+  function changeWeight(delta) {
+    const before = bodyStage(weight);
+    weight = Math.max(0, Math.min(100, weight + delta));
+    const after = bodyStage(weight);
+    if (after !== before) {
+      el.body.src = BODIES[after].src;
+      const cls = delta > 0 ? "puff" : "deflate";
+      el.gabrielWrap.classList.remove("puff", "deflate");
+      void el.gabrielWrap.offsetWidth;
+      el.gabrielWrap.classList.add(cls);
+      setTimeout(() => el.gabrielWrap.classList.remove(cls), 450);
+    }
   }
 
   function setFace(next) {
@@ -280,6 +311,7 @@
       sfx("joy");
       burst(item.x, item.y, "😋");
       popup(item.x, item.y, combo > 1 ? `+${item.type.points + (combo - 1) * 2}` : "+10", true);
+      changeWeight(JUNK_WEIGHT);
     } else {
       combo = 0;
       score += item.type.points;
@@ -288,6 +320,7 @@
       sfx("cry");
       burst(item.x, item.y, "😭");
       popup(item.x, item.y, "−5", false);
+      changeWeight(VEG_WEIGHT);
     }
     reactionFace = junk ? "joy" : "cry";
     reactionUntilTs = performance.now() + REACTION_MS;
@@ -377,12 +410,15 @@
     combo = 0;
     junkFed = 0;
     vegFed = 0;
+    weight = WEIGHT_START;
     remaining = ROUND_MS;
     spawnAcc = spawnEveryStart();
     reactionUntilTs = 0;
     reactionFace = "idle";
     clearFoods();
     setFace("idle");
+    el.body.src = BODIES[bodyStage(weight)].src;
+    el.gabrielWrap.classList.remove("puff", "deflate");
     refreshHud();
     showScreen("play");
     spawnFood();
@@ -393,20 +429,27 @@
   }
 
   function roast() {
+    const build = BODIES[bodyStage(weight)].label;
     if (junkFed + vegFed === 0) {
       return "He sat there hungry the whole time. Unforgivable.";
     }
+    if (build === "unit") {
+      return "The chair has filed a complaint. Gabriel has never been happier.";
+    }
+    if (build === "rake") {
+      return "You turned him into a rake in a tank top. He will remember this.";
+    }
     if (vegFed === 0) {
-      return "A perfect junk run. Gabriel has never been happier.";
+      return "A perfect junk run. Gabriel is rounder and thriving.";
     }
     if (junkFed === 0) {
-      return "You fed him only plants. He will remember this.";
+      return "You fed him only plants. Look how scrawny he got.";
     }
     if (junkFed >= vegFed * 2) {
-      return "Junk-forward, vegetable-shy. Gabriel is thriving.";
+      return "Junk-forward, vegetable-shy. The tank top is working overtime.";
     }
     if (vegFed > junkFed) {
-      return "Too much green. Look at what you've done to him.";
+      return "Too much green. His shorts are starting to look baggy.";
     }
     return "A mixed plate. He loved the burgers and took the broccoli personally.";
   }

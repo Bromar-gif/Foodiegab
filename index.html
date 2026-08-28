@@ -20,7 +20,7 @@
         <div class="title-portrait">
           <img id="title-face" src="Images/gabriel-idle.jpg" alt="Gabriel" />
         </div>
-        <p class="tagline">Junk food makes him rejoice.<br />Vegetables make him cry.</p>
+        <p class="tagline">Junk food makes him round and happy.<br />Broccoli makes him scrawny and sad.</p>
         <p class="how">Drag falling food into his mouth.</p>
         <p class="best-line">Best score: <span id="title-best">0</span></p>
         <button id="btn-play" class="btn-primary" type="button">Feed him</button>
@@ -51,18 +51,18 @@
             <span>NO SALAD</span>
           </div>
           <div class="gabriel-wrap" id="gabriel-wrap">
-            <img id="gabriel" src="Images/gabriel-idle.jpg" alt="Gabriel waiting to be fed" />
-            <div id="mouth-zone"></div>
+            <img id="gabriel-body" class="gabriel-body" src="Images/body/average.png" alt="" />
+            <div class="gabriel-head" id="gabriel-head">
+              <img id="gabriel" src="Images/gabriel-idle.jpg" alt="Gabriel waiting to be fed" />
+              <div id="mouth-zone"></div>
+            </div>
           </div>
-          <div class="counter">
-            <div class="counter-edge"></div>
-            <div class="plate"></div>
-          </div>
+          <div class="floor" aria-hidden="true"></div>
           <div id="foods"></div>
           <div id="fx"></div>
         </div>
 
-        <p class="hint" id="play-hint">Grab food · mouth opens · drop it in</p>
+        <p class="hint" id="play-hint">Junk = rounder · veggies = scrawnier</p>
       </section>
 
       <section id="screen-results" class="screen hidden">
